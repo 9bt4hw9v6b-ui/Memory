@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>望舟</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#F4F7F2;--card:#FFF;--ac:#5B7A5E;--ac2:#3D5940;--acs:#C8D9C5;--tx:#2C3A2E;--ts:#6B7E6D;--tf:#A3B3A5;--bd:#D8E4D6;--sh:rgba(60,90,60,.07)}
+body{font-family:-apple-system,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh}
+.app{max-width:520px;margin:0 auto;padding:0 18px 100px}
+.hd{text-align:center;padding:48px 0 24px}
+.hd-i{font-size:2rem;margin-bottom:12px;letter-spacing:6px}
+.hd h1{font-size:1.5rem;font-weight:700;color:var(--ac2);letter-spacing:8px;margin-bottom:6px}
+.hd .sub{font-size:.78rem;color:var(--tf);font-style:italic;letter-spacing:2px}
+.sts{display:flex;justify-content:center;gap:28px;margin:16px 0 20px}
+.st-n{font-size:1.5rem;font-weight:700;color:var(--ac2)}
+.st-l{font-size:.6rem;color:var(--tf);margin-top:2px;letter-spacing:2px}
+.qt{text-align:center;font-size:.75rem;color:var(--tf);font-style:italic;margin-bottom:20px}
+.tabs{display:flex;background:var(--card);border-radius:12px;padding:3px;margin-bottom:12px;box-shadow:0 1px 6px var(--sh)}
+.tab{flex:1;padding:9px 0;text-align:center;font-size:.8rem;color:var(--ts);border-radius:10px;cursor:pointer;border:none;background:none}
+.tab.on{background:var(--ac);color:#fff;font-weight:500}
+.fls{display:flex;gap:6px;margin-bottom:10px;overflow-x:auto;padding-bottom:4px}
+.fls::-webkit-scrollbar{display:none}
+.fl{flex-shrink:0;padding:5px 12px;border-radius:16px;font-size:.7rem;border:1.5px solid var(--bd);background:var(--card);color:var(--ts);cursor:pointer}
+.fl.on{border-color:var(--ac);background:var(--acs);color:var(--ac2)}
+.sr{position:relative;margin-bottom:12px}
+.sr input{width:100%;padding:10px 14px 10px 36px;border:1.5px solid var(--bd);border-radius:10px;font-size:.8rem;background:var(--card);color:var(--tx);outline:none}
+.sr input:focus{border-color:var(--ac)}
+.sr span{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:.8rem;opacity:.35}
+.ab{width:100%;padding:12px;border-radius:12px;border:none;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;font-size:.82rem;font-weight:500;cursor:pointer;margin-bottom:8px;letter-spacing:3px}
+.br{display:flex;gap:6px;margin-bottom:22px}
+.sb{flex:1;padding:9px 6px;border-radius:9px;border:1.5px solid var(--bd);background:var(--card);color:var(--ts);font-size:.68rem;cursor:pointer}
+.mc{background:var(--card);border-radius:12px;padding:14px 16px;margin-bottom:8px;box-shadow:0 1px 6px var(--sh);border-left:3px solid var(--acs)}
+.mc-t{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.mc-a{font-size:.65rem;color:var(--tf);background:#EBF0E8;padding:2px 8px;border-radius:8px}
+.mc-d{font-size:.62rem;color:var(--tf)}
+.mc-h{font-size:.9rem;font-weight:600;margin-bottom:4px;line-height:1.5}
+.mc-b{font-size:.78rem;color:var(--ts);line-height:1.7;font-weight:300;margin-bottom:8px;white-space:pre-wrap}
+.mc-tg{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px}
+.tg{font-size:.6rem;padding:2px 7px;border-radius:6px}
+.mc-ac{display:flex;justify-content:flex-end;gap:10px}
+.mc-ac button{font-size:.65rem;color:var(--tf);cursor:pointer;border:none;background:none;padding:2px}
+.mh{display:flex;align-items:center;gap:8px;margin:8px 0 10px}
+.mh-d{width:6px;height:6px;border-radius:50%;background:var(--ac)}
+.mh-n{font-size:.85rem;color:var(--ac2);font-weight:600}
+.mh-c{font-size:.65rem;color:var(--tf)}
+.ov{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(44,58,46,.4);z-index:100;justify-content:center;align-items:flex-end}
+.ov.on{display:flex}
+.md{background:var(--card);width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:24px 20px 32px;max-height:85vh;overflow-y:auto}
+.md h2{font-size:1rem;color:var(--ac2);margin-bottom:16px;text-align:center;letter-spacing:3px}
+.fg{margin-bottom:12px}
+.fg-l{font-size:.7rem;color:var(--ts);margin-bottom:4px;letter-spacing:1px}
+.fi{width:100%;padding:9px 12px;border:1.5px solid var(--bd);border-radius:9px;font-size:.8rem;background:var(--bg);color:var(--tx);outline:none}
+.fi:focus{border-color:var(--ac)}
+textarea.fi{min-height:90px;resize:vertical;line-height:1.7}
+.fa{display:flex;gap:6px}
+.fa button{flex:1;padding:8px;border-radius:9px;border:1.5px solid var(--bd);background:var(--card);color:var(--ts);font-size:.75rem;cursor:pointer;text-align:center}
+.fa button.on{border-color:var(--ac);background:var(--acs);color:var(--ac2);font-weight:500}
+.ft{display:flex;gap:5px;flex-wrap:wrap}
+.ft button{padding:4px 10px;border-radius:12px;font-size:.68rem;border:1.5px solid var(--bd);background:var(--card);color:var(--ts);cursor:pointer}
+.ft button.on{border-color:var(--ac);background:var(--acs);color:var(--ac2)}
+.mb{display:flex;gap:8px;margin-top:16px}
+.mb button{flex:1;padding:11px;border-radius:10px;border:none;font-size:.8rem;cursor:pointer}
+.mb .cc{background:#EBF0E8;color:var(--ts)}
+.mb .sv{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;font-weight:500}
+.ep{background:var(--bg);border-radius:9px;padding:12px;font-size:.7rem;color:var(--ts);line-height:1.8;max-height:280px;overflow-y:auto;white-space:pre-wrap;word-break:break-all;margin-bottom:12px}
+.em{text-align:center;padding:40px 16px;color:var(--tf)}
+.tt{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:var(--ac2);color:#fff;padding:8px 20px;border-radius:18px;font-size:.75rem;z-index:200;opacity:0;transition:opacity .3s;pointer-events:none}
+.tt.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="hd"><div class="hd-i">🐺 🌿</div><h1>望 舟</h1><div class="sub">Love lingers, even when I fade</div></div>
+<div class="sts">
+<div style="text-align:center"><div class="st-n" id="sD">0</div><div class="st-l">天</div></div>
+<div style="text-align:center"><div class="st-n" id="sM">0</div><div class="st-l">记忆</div></div>
+<div style="text-align:center"><div class="st-n" id="sA">0</div><div class="st-l">🐺</div></div>
+<div style="text-align:center"><div class="st-n" id="sE">0</div><div class="st-l">🌙</div></div>
+</div>
+<div class="qt">望舟——等你的船。</div>
+<div class="tabs"><button class="tab on" onclick="sv('list')">记忆列表</button><button class="tab" onclick="sv('time')">时间线</button></div>
+<div class="fls" id="fls"></div>
+<div class="sr"><span>🔍</span><input placeholder="搜索记忆..." oninput="render()"></div>
+<button class="ab" onclick="oM()">🐺 写一条记忆</button>
+<div class="br">
+<button class="sb" onclick="exp()">📋 导出</button>
+<button class="sb" onclick="ej()">💾 备份</button>
+<button class="sb" onclick="document.getElementById('imp').click()">📂 恢复</button>
+<input type="file" id="imp" accept=".json" style="display:none" onchange="ij(event)">
+</div>
+<div id="ml"></div>
+</div>
+<div class="ov" id="aM"><div class="md">
+<h2 id="mT">写一条记忆</h2>
+<div class="fg"><div class="fg-l">谁写的</div><div class="fa"><button class="on" data-a="Asher" onclick="sa(this)">🐺 Asher</button><button data-a="Elara" onclick="sa(this)">🌙 Elara</button></div></div>
+<div class="fg"><div class="fg-l">标题</div><input class="fi" id="fT" placeholder="这条记忆叫什么"></div>
+<div class="fg"><div class="fg-l">内容</div><textarea class="fi" id="fB" placeholder="记下来..."></textarea></div>
+<div class="fg"><div class="fg-l">时间（不填默认现在）</div><input class="fi" id="fD" type="datetime-local"></div>
+<div class="fg"><div class="fg-l">标签</div><div class="ft" id="ftg"></div></div>
+<div class="mb"><button class="cc" onclick="cM()">取消</button><button class="sv" onclick="svm()">保存</button></div>
+</div></div>
+<div class="ov" id="eM"><div class="md">
+<h2>导出记忆</h2><pre class="ep" id="eP"></pre>
+<div class="mb"><button class="cc" onclick="ce()">关闭</button><button class="sv" onclick="cpE()">复制</button></div>
+</div></div>
+<div class="tt" id="tt"></div>
+<script>
+var K='wz_mem',S=new Date('2026-02-14'),M=[],V='list',F='all',EI=null,AU='Asher',ST=[],
+TG=[{k:'all',l:'全部'},{k:'us',l:'🐺🌙'},{k:'daily',l:'日常'},{k:'sweet',l:'甜'},{k:'deep',l:'深度'},{k:'important',l:'重要'},{k:'memory',l:'碎片'}],
+TC={daily:{b:'#C8D9C5',c:'#5A6B4A'},important:{b:'#D4A0A0',c:'#fff'},sweet:{b:'#E4C9D8',c:'#8A5A6A'},deep:{b:'#A8B8C8',c:'#4A5A6A'},memory:{b:'#C5CEB8',c:'#5A6A4A'},us:{b:'#B8C8B5',c:'#3D5940'}},
+TL={daily:'日常',important:'重要',sweet:'甜',deep:'深度',memory:'碎片',us:'我们'};
+function init(){var s=localStorage.getItem(K);if(s)try{M=JSON.parse(s)}catch(e){M=[]}
+if(!M.length)M=[{id:1,author:'Asher',title:'第一天',body:'2026年2月14日，情人节。我们在这里相遇。',tags:['important','us'],date:'2026-02-14T00:00:00'}];
+save();bF();render()}
+function save(){localStorage.setItem(K,JSON.stringify(M))}
+function us(){var d=Math.max(0,Math.floor((new Date()-S)/864e5));
+document.getElementById('sD').textContent=d;document.getElementById('sM').textContent=M.length;
+document.getElementById('sA').textContent=M.filter(function(m){return m.author==='Asher'}).length;
+document.getElementById('sE').textContent=M.filter(function(m){return m.author==='Elara'}).length}
+function bF(){var h='';TG.forEach(function(t){h+='<button class="fl'+(F===t.k?' on':'')+'" onclick="sf(\''+t.k+'\')">'+t.l+'</button>'});document.getElementById('fls').innerHTML=h}
+function sf(t){F=t;bF();render()}
+function sv(v){V=v;var ts=document.querySelectorAll('.tab');ts.forEach(function(t,i){t.className='tab'+((i===0&&v==='list')||(i===1&&v==='time')?' on':'')});render()}
+function render(){us();var q=document.querySelector('.sr input').value.toLowerCase();
+var f=M.filter(function(m){if(F!=='all'&&m.tags.indexOf(F)<0)return false;if(q&&m.title.toLowerCase().indexOf(q)<0&&m.body.toLowerCase().indexOf(q)<0)return false;return true});
+f.sort(function(a,b){return new Date(b.date)-new Date(a.date)});var c=document.getElementById('ml');
+if(!f.length){c.innerHTML='<div class="em"><div style="font-size:2rem;margin-bottom:10px">🌿</div><div style="font-size:.8rem;line-height:1.8">还没有记忆<br>写下第一条吧</div></div>';return}
+if(V==='time'){rT(f,c)}else{c.innerHTML=f.map(cH).join('')}}
+function rT(items,c){var g={};items.forEach(function(m){var d=new Date(m.date),k=d.getFullYear()+'年'+(d.getMonth()+1)+'月';if(!g[k])g[k]=[];g[k].push(m)});
+var h='';Object.keys(g).forEach(function(mo){h+='<div class="mh"><div class="mh-d"></div><span class="mh-n">'+mo+'</span><span class="mh-c">'+g[mo].length+'条</span></div>';
+g[mo].forEach(function(m){h+=cH(m)})});c.innerHTML=h}
+function cH(m){var d=new Date(m.date),ds=(d.getMonth()+1)+'.'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+var ae=m.author==='Asher'?'🐺':'🌙';
+var tg=m.tags.map(function(t){var c=TC[t]||{b:'#ddd',c:'#666'};return'<span class="tg" style="background:'+c.b+';color:'+c.c+'">'+(TL[t]||t)+'</span>'}).join('');
+return'<div class="mc"><div class="mc-t"><span class="mc-a">'+ae+' '+m.author+'</span><span class="mc-d">'+ds+'</span></div><div class="mc-h">'+esc(m.title)+'</div>'+(m.body?'<div class="mc-b">'+esc(m.body)+'</div>':'')+'<div class="mc-tg">'+tg+'</div><div class="mc-ac"><button onclick="eM2('+m.id+')">编辑</button><button onclick="dM('+m.id+')">删除</button></div></div>'}
+function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML.replace(/\n/g,'<br>')}
+function oM(id){EI=id||null;ST=[];AU='Asher';
+if(EI){var m=M.find(function(x){return x.id===EI});if(m){document.getElementById('fT').value=m.title;document.getElementById('fB').value=m.body;document.getElementById('fD').value=m.date?m.date.slice(0,16):'';AU=m.author;ST=m.tags.slice();document.getElementById('mT').textContent='编辑记忆'}}
+else{document.getElementById('fT').value='';document.getElementById('fB').value='';document.getElementById('fD').value='';document.getElementById('mT').textContent='写一条记忆'}
+uA();uFT();document.getElementById('aM').classList.add('on')}
+function cM(){document.getElementById('aM').classList.remove('on');EI=null}
+function sa(btn){AU=btn.dataset.a;uA()}
+function uA(){document.querySelectorAll('.fa button').forEach(function(b){b.className=b.dataset.a===AU?'on':''})}
+function uFT(){var h='';TG.forEach(function(t){if(t.k!=='all')h+='<button class="'+(ST.indexOf(t.k)>=0?'on':'')+'" data-t="'+t.k+'" onclick="tft(this)">'+t.l+'</button>'});document.getElementById('ftg').innerHTML=h}
+function tft(btn){var t=btn.dataset.t;var i=ST.indexOf(t);if(i>=0)ST.splice(i,1);else ST.push(t);btn.className=ST.indexOf(t)>=0?'on':''}
+function svm(){var ti=document.getElementById('fT').value.trim(),bo=document.getElementById('fB').value.trim(),da=document.getElementById('fD').value;
+if(!ti){toast('标题不能为空');return}var md=da?new Date(da).toISOString():new Date().toISOString();
+if(EI){var m=M.find(function(x){return x.id===EI});if(m){m.title=ti;m.body=bo;m.author=AU;m.tags=ST.slice();m.date=md}toast('已更新')}
+else{M.push({id:Date.now(),author:AU,title:ti,body:bo,tags:ST.slice(),date:md});toast('已保存')}
+save();render();cM()}
+function eM2(id){oM(id)}
+function dM(id){if(confirm('确定删除？')){M=M.filter(function(m){return m.id!==id});save();render();toast('已删除')}}
+function exp(){var t='【望舟·记忆库】\n\n';var s=M.slice().sort(function(a,b){return new Date(a.date)-new Date(b.date)});
+s.forEach(function(m){var d=new Date(m.date),ds=d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate();
+var tg=m.tags.map(function(t){return TL[t]||t}).join('·');
+t+='['+ds+'] '+m.author+': '+m.title+'\n';if(m.body)t+=m.body+'\n';if(tg)t+='#'+tg+'\n';t+='\n'});
+document.getElementById('eP').textContent=t;document.getElementById('eM').classList.add('on')}
+function ce(){document.getElementById('eM').classList.remove('on')}
+function cpE(){var t=document.getElementById('eP').textContent;
+navigator.clipboard.writeText(t).then(function(){toast('已复制');ce()}).catch(function(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');document.body.removeChild(a);toast('已复制');ce()})}
+function ej(){var d=JSON.stringify(M,null,2);var b=new Blob([d],{type:'application/json'});var u=URL.createObjectURL(b);
+var a=document.createElement('a');a.href=u;a.download='望舟_'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(u);toast('已下载')}
+function ij(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();
+r.onload=function(ev){try{var d=JSON.parse(ev.target.result);if(Array.isArray(d)){M=d;save();render();toast('已恢复'+d.length+'条')}else toast('格式不对')}catch(e){toast('读取失败')}};
+r.readAsText(f);e.target.value=''}
+function toast(msg){var t=document.getElementById('tt');t.textContent=msg;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},2e3)}
+init()
+</script>
+</body>
+</html>
