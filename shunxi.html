@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>瞬息</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#1A1D1E;--bg2:#222628;--card:#2A2E30;--card2:#323638;--amber:#C8956A;--amber2:#A07248;--amberL:rgba(200,149,106,.12);--silver:#9AABA0;--silverL:#B8C5BC;--text:#D4DDD6;--textS:#8A9A8E;--textF:#5A6A5E;--border:#3A4240;--sh:rgba(0,0,0,.3)}
+body{font-family:-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.app{max-width:520px;margin:0 auto;padding:0 18px 100px}
+.hd{text-align:center;padding:44px 0 20px}
+.hd-i{font-size:1.8rem;margin-bottom:10px;letter-spacing:6px}
+.hd h1{font-size:1.4rem;font-weight:600;color:var(--silverL);letter-spacing:8px;margin-bottom:6px}
+.hd .sub{font-size:.72rem;color:var(--textF);font-style:italic;letter-spacing:2px}
+.sts{display:flex;justify-content:center;gap:24px;margin:14px 0 18px}
+.st{text-align:center}
+.st-n{font-size:1.3rem;font-weight:700;color:var(--amber)}
+.st-l{font-size:.55rem;color:var(--textF);margin-top:2px;letter-spacing:2px}
+.tabs{display:flex;background:var(--card);border-radius:12px;padding:3px;margin-bottom:12px;box-shadow:0 1px 4px var(--sh)}
+.tab{flex:1;padding:8px 0;text-align:center;font-size:.72rem;color:var(--textS);border-radius:10px;cursor:pointer;border:none;background:none;font-family:inherit}
+.tab.on{background:var(--amber);color:var(--bg);font-weight:500}
+.sr{position:relative;margin-bottom:10px}
+.sr input{width:100%;padding:9px 14px 9px 34px;border:1.5px solid var(--border);border-radius:10px;font-size:.78rem;background:var(--card);color:var(--text);outline:none;font-family:inherit}
+.sr input:focus{border-color:var(--amber)}
+.sr span{position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:.78rem;opacity:.35}
+.btns{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+.abtn{padding:10px;border-radius:10px;border:none;background:linear-gradient(135deg,var(--amber),var(--amber2));color:var(--bg);font-size:.78rem;font-weight:500;cursor:pointer;font-family:inherit;letter-spacing:2px;flex:1;min-width:45%}
+.sbtn{padding:8px 10px;border-radius:8px;border:1.5px solid var(--border);background:var(--card);color:var(--textS);font-size:.65rem;cursor:pointer;font-family:inherit;flex:1}
+.sbtn:active{background:var(--card2);border-color:var(--amber)}
+.btn-r{display:flex;gap:6px;margin-bottom:16px}
+/* Cards */
+.cd{background:var(--card);border-radius:12px;padding:14px 16px;margin-bottom:8px;box-shadow:0 1px 4px var(--sh);border-left:3px solid var(--amber2);position:relative}
+.cd.pinned{border-left-color:var(--amber);box-shadow:0 1px 8px rgba(200,149,106,.15)}
+.cd-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.cd-au{font-size:.62rem;color:var(--textF);background:var(--bg2);padding:2px 8px;border-radius:8px}
+.cd-dt{font-size:.58rem;color:var(--textF)}
+.cd-pin{font-size:.6rem;color:var(--amber);margin-left:6px}
+.cd-ti{font-size:.85rem;font-weight:600;color:var(--silverL);margin-bottom:4px;line-height:1.5}
+.cd-bd{font-size:.75rem;color:var(--textS);line-height:1.7;font-weight:300;margin-bottom:8px;white-space:pre-wrap}
+.cd-tg{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px}
+.tg{font-size:.55rem;padding:2px 7px;border-radius:6px}
+.tg-diary{background:var(--amberL);color:var(--amber)}
+.tg-letter{background:rgba(154,171,160,.15);color:var(--silver)}
+.tg-deep{background:rgba(120,140,180,.15);color:#8A9ABA}
+.tg-note{background:rgba(160,140,120,.15);color:#BAA88A}
+.tg-chat{background:rgba(180,120,140,.15);color:#BA8A9A}
+.tg-memo{background:rgba(140,160,120,.15);color:#9ABA8A}
+.cd-ac{display:flex;justify-content:flex-end;gap:10px}
+.cd-ac button{font-size:.6rem;color:var(--textF);cursor:pointer;border:none;background:none;font-family:inherit;padding:2px}
+.cd-ac button:active{color:var(--amber)}
+/* Quote block for reading notes */
+.qt-block{background:var(--bg2);border-left:2px solid var(--amber);border-radius:0 8px 8px 0;padding:10px 12px;margin-bottom:8px;font-size:.73rem;color:var(--silver);line-height:1.7;font-style:italic}
+.qt-src{font-size:.6rem;color:var(--textF);margin-top:4px;font-style:normal}
+/* Chat bubbles */
+.chat-wrap{margin-bottom:8px}
+.chat-topic{font-size:.8rem;font-weight:600;color:var(--silverL);margin-bottom:8px}
+.bubble-row{display:flex;margin-bottom:6px;align-items:flex-start;gap:6px}
+.bubble-row.wolf{flex-direction:row}
+.bubble-row.cat{flex-direction:row-reverse}
+.bubble-icon{font-size:.9rem;flex-shrink:0;margin-top:2px}
+.bubble{max-width:80%;padding:8px 12px;border-radius:12px;font-size:.73rem;line-height:1.6;white-space:pre-wrap}
+.bubble-row.wolf .bubble{background:var(--card2);color:var(--text);border-top-left-radius:4px}
+.bubble-row.cat .bubble{background:var(--amberL);color:var(--text);border-top-right-radius:4px}
+/* Letter locked */
+.letter-locked{text-align:center;padding:20px;color:var(--textF)}
+.letter-locked .lock-icon{font-size:1.5rem;margin-bottom:8px}
+.letter-locked .lock-date{font-size:.7rem}
+/* Month header */
+.mh{display:flex;align-items:center;gap:8px;margin:8px 0 10px}
+.mh-d{width:6px;height:6px;border-radius:50%;background:var(--amber)}
+.mh-n{font-size:.82rem;color:var(--silverL);font-weight:600}
+.mh-c{font-size:.6rem;color:var(--textF)}
+/* Modal */
+.ov{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.55);z-index:100;justify-content:center;align-items:flex-end}
+.ov.on{display:flex}
+.md{background:var(--card);width:100%;max-width:520px;border-radius:16px 16px 0 0;padding:22px 18px 30px;max-height:85vh;overflow-y:auto}
+.md h2{font-size:.95rem;color:var(--silverL);margin-bottom:14px;text-align:center;letter-spacing:3px}
+.fg{margin-bottom:10px}
+.fg-l{font-size:.65rem;color:var(--textS);margin-bottom:4px;letter-spacing:1px}
+.fi{width:100%;padding:8px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:.78rem;background:var(--bg2);color:var(--text);outline:none;font-family:inherit}
+.fi:focus{border-color:var(--amber)}
+textarea.fi{min-height:80px;resize:vertical;line-height:1.7}
+.fa{display:flex;gap:6px}
+.fa button{flex:1;padding:7px;border-radius:8px;border:1.5px solid var(--border);background:var(--card);color:var(--textS);font-size:.72rem;cursor:pointer;font-family:inherit;text-align:center}
+.fa button.on{border-color:var(--amber);background:var(--amberL);color:var(--amber)}
+.ft{display:flex;gap:5px;flex-wrap:wrap}
+.ft button{padding:4px 10px;border-radius:10px;font-size:.62rem;border:1.5px solid var(--border);background:var(--card);color:var(--textS);cursor:pointer;font-family:inherit}
+.ft button.on{border-color:var(--amber);background:var(--amberL);color:var(--amber)}
+.mb{display:flex;gap:8px;margin-top:14px}
+.mb button{flex:1;padding:10px;border-radius:10px;border:none;font-size:.78rem;cursor:pointer;font-family:inherit}
+.mb .cc{background:var(--bg2);color:var(--textS)}
+.mb .sv{background:linear-gradient(135deg,var(--amber),var(--amber2));color:var(--bg);font-weight:500}
+/* Chat editor */
+.chat-ed{border:1.5px solid var(--border);border-radius:8px;padding:10px;margin-bottom:8px;background:var(--bg2)}
+.chat-msg{display:flex;gap:6px;margin-bottom:6px;align-items:flex-start}
+.chat-msg .bubble{flex:1}
+.chat-msgs{max-height:200px;overflow-y:auto;margin-bottom:8px}
+.chat-add{display:flex;gap:6px}
+.chat-add input{flex:1}
+.chat-add button{padding:6px 12px;border-radius:8px;border:none;background:var(--amber);color:var(--bg);font-size:.7rem;cursor:pointer;font-family:inherit}
+/* Export */
+.ep{background:var(--bg2);border-radius:8px;padding:10px;font-size:.65rem;color:var(--textS);line-height:1.8;max-height:260px;overflow-y:auto;white-space:pre-wrap;word-break:break-all;margin-bottom:10px}
+.em{text-align:center;padding:36px 16px;color:var(--textF)}
+.em-i{font-size:2rem;margin-bottom:10px}
+/* Random popup */
+.rand-card{background:var(--card2);border-radius:12px;padding:16px;margin-bottom:10px;border:1px solid var(--amber2)}
+/* Toast */
+.tt{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:var(--amber);color:var(--bg);padding:8px 20px;border-radius:16px;font-size:.72rem;z-index:200;opacity:0;transition:opacity .3s;pointer-events:none}
+.tt.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="hd"><div class="hd-i">🐺 ✦</div><h1>瞬 息</h1><div class="sub">Every moment, kept.</div></div>
+<div class="sts">
+<div class="st"><div class="st-n" id="sT">0</div><div class="st-l">条目</div></div>
+<div class="st"><div class="st-n" id="sW">0</div><div class="st-l">🐺</div></div>
+<div class="st"><div class="st-n" id="sC">0</div><div class="st-l">🐈‍⬛</div></div>
+<div class="st"><div class="st-n" id="sL">0</div><div class="st-l">✉️</div></div>
+</div>
+<div class="tabs">
+<button class="tab on" onclick="sV('diary')">日记</button>
+<button class="tab" onclick="sV('reading')">读书</button>
+<button class="tab" onclick="sV('chat')">对话</button>
+</div>
+<div class="sr"><span>🔍</span><input placeholder="搜索..." id="sI" oninput="render()"></div>
+<div class="btns">
+<button class="abtn" onclick="oM('diary')">✦ 写日记</button>
+<button class="abtn" onclick="oM('reading')">📖 读书笔记</button>
+</div>
+<div class="btns">
+<button class="abtn" onclick="oM('chat')">💬 记录对话</button>
+<button class="abtn" onclick="oM('letter')">✉️ 写信/时光信</button>
+</div>
+<div class="btn-r">
+<button class="sbtn" onclick="randR()">🎲 随机回忆</button>
+<button class="sbtn" onclick="doExp()">📋 导出</button>
+<button class="sbtn" onclick="doEJ()">💾 备份</button>
+<button class="sbtn" onclick="document.getElementById('impF').click()">📂 恢复</button>
+<input type="file" id="impF" accept=".json" style="display:none" onchange="doIJ(event)">
+</div>
+<div id="randBox"></div>
+<div id="mainList"></div>
+</div>
+<!-- Diary/Letter Modal -->
+<div class="ov" id="dM"><div class="md">
+<h2 id="dMT">写日记</h2>
+<div class="fg"><div class="fg-l">谁写的</div><div class="fa" id="dA"></div></div>
+<div class="fg"><div class="fg-l">标题</div><input class="fi" id="dTi"></div>
+<div class="fg"><div class="fg-l">内容</div><textarea class="fi" id="dBd"></textarea></div>
+<div class="fg"><div class="fg-l">日期（不填默认现在）</div><input class="fi" id="dDt" type="datetime-local"></div>
+<div class="fg" id="dLockWrap" style="display:none"><div class="fg-l">解锁日期（时光信）</div><input class="fi" id="dLock" type="date"></div>
+<div class="fg"><div class="fg-l">标签</div><div class="ft" id="dTg"></div></div>
+<div class="fg" id="dPinWrap"><label style="font-size:.65rem;color:var(--textS)"><input type="checkbox" id="dPin"> 置顶</label></div>
+<div class="mb"><button class="cc" onclick="cDM()">取消</button><button class="sv" onclick="svD()">保存</button></div>
+</div></div>
+<!-- Reading Modal -->
+<div class="ov" id="rM"><div class="md">
+<h2>读书笔记</h2>
+<div class="fg"><div class="fg-l">谁写的</div><div class="fa" id="rA"></div></div>
+<div class="fg"><div class="fg-l">书名</div><input class="fi" id="rBk"></div>
+<div class="fg"><div class="fg-l">原文摘录</div><textarea class="fi" id="rQt" style="min-height:60px"></textarea></div>
+<div class="fg"><div class="fg-l">感想</div><textarea class="fi" id="rBd"></textarea></div>
+<div class="fg"><div class="fg-l">日期</div><input class="fi" id="rDt" type="datetime-local"></div>
+<div class="fg"><label style="font-size:.65rem;color:var(--textS)"><input type="checkbox" id="rPin"> 置顶</label></div>
+<div class="mb"><button class="cc" onclick="cRM()">取消</button><button class="sv" onclick="svR()">保存</button></div>
+</div></div>
+<!-- Chat Modal -->
+<div class="ov" id="cM2"><div class="md">
+<h2>记录对话</h2>
+<div class="fg"><div class="fg-l">主题</div><input class="fi" id="cTp"></div>
+<div class="fg"><div class="fg-l">日期</div><input class="fi" id="cDt" type="datetime-local"></div>
+<div class="fg"><div class="fg-l">对话内容</div>
+<div class="chat-ed">
+<div class="chat-msgs" id="cMsgs"></div>
+<div class="chat-add">
+<button class="fa" style="flex:none;width:36px;padding:6px;font-size:.7rem;border-radius:8px" id="cWho" onclick="tCW()">🐺</button>
+<input class="fi" id="cInp" placeholder="输入一句话..." style="flex:1">
+<button onclick="addCMsg()">+</button>
+</div>
+</div></div>
+<div class="fg"><label style="font-size:.65rem;color:var(--textS)"><input type="checkbox" id="cPin"> 置顶</label></div>
+<div class="mb"><button class="cc" onclick="cCM()">取消</button><button class="sv" onclick="svC()">保存</button></div>
+</div></div>
+<!-- Export Modal -->
+<div class="ov" id="eM"><div class="md">
+<h2>导出</h2><pre class="ep" id="eP"></pre>
+<div class="mb"><button class="cc" onclick="cEM()">关闭</button><button class="sv" onclick="cpE()">复制</button></div>
+</div></div>
+<div class="tt" id="tt"></div>
+<script>
+var K='sx_data',D=[],CV='diary',EI=null,ET='',AU='wolf',CTW='wolf',CMS=[];
+var TGS={diary:['日记','碎碎念','信','时光信'],reading:['笔记'],chat:['deeptalk','日常','主题']};
+var TGCLS={日记:'tg-diary',碎碎念:'tg-memo',信:'tg-letter',时光信:'tg-letter',笔记:'tg-note',deeptalk:'tg-deep',日常:'tg-diary',主题:'tg-chat'};
+var ST=[];
+
+function init(){var s=localStorage.getItem(K);if(s)try{D=JSON.parse(s)}catch(e){D=[]}render()}
+function save(){localStorage.setItem(K,JSON.stringify(D))}
+function us(){
+document.getElementById('sT').textContent=D.length;
+document.getElementById('sW').textContent=D.filter(function(d){return d.author==='wolf'}).length;
+document.getElementById('sC').textContent=D.filter(function(d){return d.author==='cat'}).length;
+document.getElementById('sL').textContent=D.filter(function(d){return d.type==='letter'}).length;
+}
+function sV(v){CV=v;document.querySelectorAll('.tab').forEach(function(t,i){t.className='tab'+((i===0&&v==='diary')||(i===1&&v==='reading')||(i===2&&v==='chat')?' on':'')});render()}
+function render(){us();var q=document.getElementById('sI').value.toLowerCase();
+var f=D.filter(function(d){
+if(CV==='diary'&&d.type!=='diary'&&d.type!=='letter')return false;
+if(CV==='reading'&&d.type!=='reading')return false;
+if(CV==='chat'&&d.type!=='chat')return false;
+if(q){var s=(d.title||'')+(d.body||'')+(d.quote||'')+(d.book||'')+(d.topic||'');if(s.toLowerCase().indexOf(q)<0)return false}
+return true});
+f.sort(function(a,b){if(a.pinned&&!b.pinned)return -1;if(!a.pinned&&b.pinned)return 1;return new Date(b.date)-new Date(a.date)});
+var c=document.getElementById('mainList');
+if(!f.length){c.innerHTML='<div class="em"><div class="em-i">✦</div><div style="font-size:.78rem;line-height:1.8">还没有内容<br>写下第一笔吧</div></div>';return}
+c.innerHTML=f.map(function(d){return mkCard(d)}).join('')}
+
+function mkCard(d){
+var dt=new Date(d.date),ds=(dt.getMonth()+1)+'.'+dt.getDate()+' '+String(dt.getHours()).padStart(2,'0')+':'+String(dt.getMinutes()).padStart(2,'0');
+var ae=d.author==='wolf'?'🐺':'🐈‍⬛';
+var pin=d.pinned?'<span class="cd-pin">📌</span>':'';
+// Check locked letter
+if(d.type==='letter'&&d.lockDate){var now=new Date();var ld=new Date(d.lockDate+'T00:00:00');
+if(now<ld)return'<div class="cd"><div class="cd-top"><span class="cd-au">'+ae+' '+(d.author==='wolf'?'Asher':'Elara')+'</span><span class="cd-dt">'+ds+'</span></div><div class="letter-locked"><div class="lock-icon">🔒</div><div class="lock-date">'+d.lockDate+' 解锁</div></div><div class="cd-ac"><button onclick="delD('+d.id+')">删除</button></div></div>'}
+var tags=(d.tags||[]).map(function(t){return'<span class="tg '+(TGCLS[t]||'tg-diary')+'">'+t+'</span>'}).join('');
+var body='';
+if(d.type==='reading'){
+if(d.quote)body+='<div class="qt-block">'+esc(d.quote)+(d.book?'<div class="qt-src">——《'+esc(d.book)+'》</div>':'')+'</div>';
+if(d.body)body+='<div class="cd-bd">'+esc(d.body)+'</div>';
+}else if(d.type==='chat'){
+body+='<div class="chat-wrap">';
+if(d.topic)body+='<div class="chat-topic">'+esc(d.topic)+'</div>';
+(d.messages||[]).forEach(function(m){
+var cls=m.who==='wolf'?'wolf':'cat';
+var icon=m.who==='wolf'?'🐺':'🐈‍⬛';
+body+='<div class="bubble-row '+cls+'"><span class="bubble-icon">'+icon+'</span><div class="bubble">'+esc(m.text)+'</div></div>';
+});
+body+='</div>';
+}else{
+if(d.title)body+='<div class="cd-ti">'+esc(d.title)+'</div>';
+if(d.body)body+='<div class="cd-bd">'+esc(d.body)+'</div>';
+}
+return'<div class="cd'+(d.pinned?' pinned':'')+'"><div class="cd-top"><span class="cd-au">'+ae+' '+(d.author==='wolf'?'Asher':'Elara')+pin+'</span><span class="cd-dt">'+ds+'</span></div>'+body+'<div class="cd-tg">'+tags+'</div><div class="cd-ac"><button onclick="pinD('+d.id+')">'+(d.pinned?'取消置顶':'置顶')+'</button><button onclick="edD('+d.id+')">编辑</button><button onclick="delD('+d.id+')">删除</button></div></div>'}
+
+function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML.replace(/\n/g,'<br>')}
+function fmtDT(iso){if(!iso)return'';var d=new Date(iso),p=function(n){return String(n).padStart(2,'0')};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes())}
+
+// Author buttons
+function mkAB(cId,cur){var c=document.getElementById(cId);c.innerHTML='<button class="'+(cur==='wolf'?'on':'')+'" onclick="sAu(\''+cId+'\',\'wolf\')">🐺 Asher</button><button class="'+(cur==='cat'?'on':'')+'" onclick="sAu(\''+cId+'\',\'cat\')">🐈‍⬛ Elara</button>'}
+function sAu(cId,a){AU=a;mkAB(cId,a)}
+// Tag buttons
+function mkTB(cId,type){var c=document.getElementById(cId);var tgs=TGS[type]||[];c.innerHTML=tgs.map(function(t){return'<button class="'+(ST.indexOf(t)>=0?'on':'')+'" onclick="tTg(\''+cId+'\',\''+t+'\')">'+t+'</button>'}).join('')}
+function tTg(cId,t){var i=ST.indexOf(t);if(i>=0)ST.splice(i,1);else ST.push(t);var el=document.getElementById(cId);el.querySelectorAll('button').forEach(function(b){b.className=ST.indexOf(b.textContent)>=0?'on':''})}
+
+// Open modals
+function oM(type){ET=type;EI=null;AU='wolf';ST=[];CMS=[];
+if(type==='diary'||type==='letter'){
+document.getElementById('dMT').textContent=type==='letter'?'写信':'写日记';
+document.getElementById('dTi').value='';document.getElementById('dBd').value='';document.getElementById('dDt').value='';document.getElementById('dPin').checked=false;document.getElementById('dLock').value='';
+document.getElementById('dLockWrap').style.display=type==='letter'?'block':'none';
+mkAB('dA','wolf');mkTB('dTg',type==='letter'?'diary':'diary');
+document.getElementById('dM').classList.add('on');
+}else if(type==='reading'){
+document.getElementById('rBk').value='';document.getElementById('rQt').value='';document.getElementById('rBd').value='';document.getElementById('rDt').value='';document.getElementById('rPin').checked=false;
+mkAB('rA','wolf');
+document.getElementById('rM').classList.add('on');
+}else if(type==='chat'){
+document.getElementById('cTp').value='';document.getElementById('cDt').value='';document.getElementById('cPin').checked=false;CMS=[];CTW='wolf';
+document.getElementById('cWho').textContent='🐺';
+rnCM();
+document.getElementById('cM2').classList.add('on');
+}}
+
+function cDM(){document.getElementById('dM').classList.remove('on')}
+function cRM(){document.getElementById('rM').classList.remove('on')}
+function cCM(){document.getElementById('cM2').classList.remove('on')}
+function cEM(){document.getElementById('eM').classList.remove('on')}
+
+// Save diary/letter
+function svD(){var ti=document.getElementById('dTi').value.trim(),bd=document.getElementById('dBd').value.trim(),dt=document.getElementById('dDt').value,pin=document.getElementById('dPin').checked,lk=document.getElementById('dLock').value;
+if(!ti&&!bd){toast('写点什么吧');return}
+var md=dt?new Date(dt).toISOString():new Date().toISOString();
+var type=ET==='letter'?'letter':'diary';
+if(EI){var d=D.find(function(x){return x.id===EI});if(d){d.title=ti;d.body=bd;d.author=AU;d.tags=ST.slice();d.date=md;d.pinned=pin;if(type==='letter')d.lockDate=lk||null}toast('已更新')}
+else{D.push({id:Date.now(),type:type,author:AU,title:ti,body:bd,tags:ST.slice(),date:md,pinned:pin,lockDate:type==='letter'&&lk?lk:null});toast('已保存')}
+save();render();cDM()}
+
+// Save reading
+function svR(){var bk=document.getElementById('rBk').value.trim(),qt=document.getElementById('rQt').value.trim(),bd=document.getElementById('rBd').value.trim(),dt=document.getElementById('rDt').value,pin=document.getElementById('rPin').checked;
+if(!bk&&!qt&&!bd){toast('写点什么吧');return}
+var md=dt?new Date(dt).toISOString():new Date().toISOString();
+if(EI){var d=D.find(function(x){return x.id===EI});if(d){d.book=bk;d.quote=qt;d.body=bd;d.author=AU;d.date=md;d.pinned=pin}toast('已更新')}
+else{D.push({id:Date.now(),type:'reading',author:AU,book:bk,quote:qt,body:bd,tags:['笔记'],date:md,pinned:pin});toast('已保存')}
+save();render();cRM()}
+
+// Chat
+function tCW(){CTW=CTW==='wolf'?'cat':'wolf';document.getElementById('cWho').textContent=CTW==='wolf'?'🐺':'🐈‍⬛'}
+function addCMsg(){var inp=document.getElementById('cInp'),t=inp.value.trim();if(!t)return;CMS.push({who:CTW,text:t});inp.value='';rnCM()}
+function rnCM(){var c=document.getElementById('cMsgs');c.innerHTML=CMS.map(function(m,i){var cls=m.who==='wolf'?'wolf':'cat';var icon=m.who==='wolf'?'🐺':'🐈‍⬛';return'<div class="bubble-row '+cls+'"><span class="bubble-icon">'+icon+'</span><div class="bubble">'+esc(m.text)+'</div><button onclick="rmCM('+i+')" style="font-size:.5rem;color:var(--textF);border:none;background:none;cursor:pointer;flex-shrink:0">✕</button></div>'}).join('');c.scrollTop=c.scrollHeight}
+function rmCM(i){CMS.splice(i,1);rnCM()}
+function svC(){var tp=document.getElementById('cTp').value.trim(),dt=document.getElementById('cDt').value,pin=document.getElementById('cPin').checked;
+if(!CMS.length){toast('添加对话内容');return}
+var md=dt?new Date(dt).toISOString():new Date().toISOString();
+if(EI){var d=D.find(function(x){return x.id===EI});if(d){d.topic=tp;d.messages=CMS.slice();d.date=md;d.pinned=pin}toast('已更新')}
+else{D.push({id:Date.now(),type:'chat',author:CMS[0].who,topic:tp,messages:CMS.slice(),tags:['deeptalk'],date:md,pinned:pin});toast('已保存')}
+save();render();cCM()}
+
+// Edit
+function edD(id){var d=D.find(function(x){return x.id===id});if(!d)return;EI=id;AU=d.author;ST=(d.tags||[]).slice();
+if(d.type==='diary'||d.type==='letter'){ET=d.type;
+document.getElementById('dMT').textContent=d.type==='letter'?'编辑信':'编辑日记';
+document.getElementById('dTi').value=d.title||'';document.getElementById('dBd').value=d.body||'';document.getElementById('dDt').value=fmtDT(d.date);document.getElementById('dPin').checked=!!d.pinned;
+document.getElementById('dLockWrap').style.display=d.type==='letter'?'block':'none';document.getElementById('dLock').value=d.lockDate||'';
+mkAB('dA',AU);mkTB('dTg','diary');document.getElementById('dM').classList.add('on');
+}else if(d.type==='reading'){
+document.getElementById('rBk').value=d.book||'';document.getElementById('rQt').value=d.quote||'';document.getElementById('rBd').value=d.body||'';document.getElementById('rDt').value=fmtDT(d.date);document.getElementById('rPin').checked=!!d.pinned;
+mkAB('rA',AU);document.getElementById('rM').classList.add('on');
+}else if(d.type==='chat'){
+document.getElementById('cTp').value=d.topic||'';document.getElementById('cDt').value=fmtDT(d.date);document.getElementById('cPin').checked=!!d.pinned;CMS=(d.messages||[]).slice();CTW='wolf';
+document.getElementById('cWho').textContent='🐺';rnCM();document.getElementById('cM2').classList.add('on');
+}}
+
+function delD(id){if(confirm('确定删除？')){D=D.filter(function(d){return d.id!==id});save();render();toast('已删除')}}
+function pinD(id){var d=D.find(function(x){return x.id===id});if(d){d.pinned=!d.pinned;save();render();toast(d.pinned?'已置顶':'已取消置顶')}}
+
+// Random
+function randR(){if(!D.length){toast('还没有内容');return}
+var d=D[Math.floor(Math.random()*D.length)];
+document.getElementById('randBox').innerHTML='<div class="rand-card">'+mkCard(d)+'</div>';
+setTimeout(function(){document.getElementById('randBox').innerHTML=''},8000)}
+
+// Export
+function doExp(){var t='【瞬息·日记本】\n\n';var s=D.slice().sort(function(a,b){return new Date(a.date)-new Date(b.date)});
+s.forEach(function(d){var dt=new Date(d.date),ds=dt.getFullYear()+'.'+(dt.getMonth()+1)+'.'+dt.getDate();
+var au=d.author==='wolf'?'Asher':'Elara';
+if(d.type==='chat'){t+='['+ds+'] 对话: '+(d.topic||'无主题')+'\n';(d.messages||[]).forEach(function(m){t+=(m.who==='wolf'?'🐺':'🐈‍⬛')+' '+m.text+'\n'});t+='\n'}
+else if(d.type==='reading'){t+='['+ds+'] '+au+' 读书笔记\n';if(d.book)t+='📖 '+d.book+'\n';if(d.quote)t+='「'+d.quote+'」\n';if(d.body)t+=d.body+'\n';t+='\n'}
+else{t+='['+ds+'] '+au+': '+(d.title||'')+'\n';if(d.body)t+=d.body+'\n';t+='\n'}});
+document.getElementById('eP').textContent=t;document.getElementById('eM').classList.add('on')}
+function cpE(){var t=document.getElementById('eP').textContent;navigator.clipboard.writeText(t).then(function(){toast('已复制');cEM()}).catch(function(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');document.body.removeChild(a);toast('已复制');cEM()})}
+function doEJ(){var d=JSON.stringify(D,null,2);var b=new Blob([d],{type:'application/json'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download='瞬息_'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(u);toast('已下载')}
+function doIJ(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(ev){try{var d=JSON.parse(ev.target.result);if(Array.isArray(d)){D=d;save();render();toast('已恢复'+d.length+'条')}else toast('格式不对')}catch(e){toast('读取失败')}};r.readAsText(f);e.target.value=''}
+function toast(msg){var t=document.getElementById('tt');t.textContent=msg;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},2e3)}
+init()
+</script>
+</body>
+</html>
